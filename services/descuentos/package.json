@@ -1,0 +1,13 @@
+{
+  "name": "servicio-descuentos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servicio HTTP sin base de datos para calcular descuentos del catalogo",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

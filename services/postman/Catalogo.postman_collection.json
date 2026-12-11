@@ -1,0 +1,130 @@
+{
+  "info": {
+    "_postman_id": "c1b70427-8d01-4c04-a4ac-706c373ec7bd",
+    "name": "Catalogo - Principal",
+    "description": "Pruebas de catalogo publico y Basic Auth para escrituras.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "username", "value": "configurar-usuario" },
+    { "key": "password", "value": "configurar-contrasena" },
+    { "key": "wrongUsername", "value": "usuario-incorrecto" },
+    { "key": "wrongPassword", "value": "contrasena-incorrecta" },
+    { "key": "categoriaId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "GET productos publico - 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('GET publico responde 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST sin credenciales - 401",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Producto Postman\",\"precio\":25.50,\"categoriaId\":{{categoriaId}}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST sin credenciales responde 401', function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST credenciales incorrectas - 401",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{wrongUsername}}", "type": "string" },
+            { "key": "password", "value": "{{wrongPassword}}", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Producto Postman\",\"precio\":25.50,\"categoriaId\":{{categoriaId}}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST con credenciales incorrectas responde 401', function () {",
+              "  pm.response.to.have.status(401);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST credenciales correctas - 201",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            { "key": "username", "value": "{{username}}", "type": "string" },
+            { "key": "password", "value": "{{password}}", "type": "string" }
+          ]
+        },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"nombre\":\"Producto Postman\",\"precio\":25.50,\"categoriaId\":{{categoriaId}}}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('POST autenticado crea el producto y responde 201', function () {",
+              "  pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

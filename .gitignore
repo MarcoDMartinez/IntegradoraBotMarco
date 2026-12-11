@@ -1,0 +1,4 @@
+token.txt
+target/
+credenciales.txt
+services/api-principal/application-local.properties
