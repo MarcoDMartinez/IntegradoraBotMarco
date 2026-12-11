@@ -12,9 +12,9 @@ Proyecto de catalogo con:
 
 ## Servicios desplegados
 
-El servicio auxiliar ya esta desplegado en Render. Falta sustituir el marcador del servicio principal por su URL publica:
+Ambos servicios estan desplegados en Render y tienen estas URLs publicas:
 
-- Servicio principal: `https://TU-SERVICIO-PRINCIPAL`
+- Servicio principal: `https://integradoraprincipal.onrender.com`
 - Servicio auxiliar de descuentos: `https://integradorabotmarco.onrender.com`
 
 Ejemplo de endpoints del servicio principal:
@@ -80,7 +80,7 @@ Requisitos:
 3. Configura la API principal:
 
 ```powershell
-$env:API_URL="https://TU-SERVICIO-PRINCIPAL"
+$env:API_URL="https://integradoraprincipal.onrender.com"
 ```
 
 La URL del servicio auxiliar esta configurada en `services/api-principal/application-local.properties` como `DISCOUNT_SERVICE_URL`. Para el despliegue del servicio principal, configura esa misma variable con `https://integradorabotmarco.onrender.com`.
@@ -153,7 +153,7 @@ La coleccion de Postman se encuentra en `services/postman/Catalogo.postman_colle
 Antes de exportar la evidencia, configura en Postman:
 
 ```text
-baseUrl = URL publica del servicio principal
+baseUrl = https://integradoraprincipal.onrender.com
 username = marcoDominguez
 password = marco1234
 ```
